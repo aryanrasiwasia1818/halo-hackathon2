@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halo — AI Scam Call Bodyguard</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="halo-ring" aria-hidden="true"></span>
+      <div>
+        <h1>HALO</h1>
+        <p class="tagline">A guardian on every call — catches AI scams before they cost someone everything.</p>
+      </div>
+    </div>
+    <div class="mode-badges">
+      <span class="badge" id="badge-classifier">classifier: …</span>
+      <span class="badge" id="badge-voice">voice: …</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- LEFT: trust gauge + signals -->
+    <aside class="panel left-panel">
+      <section class="gauge-card" id="gauge-card" data-level="SAFE">
+        <h2 class="panel-title">Trust Score</h2>
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 200 200" class="gauge" role="img" aria-label="Trust score gauge">
+            <circle class="gauge-track" cx="100" cy="100" r="82" />
+            <circle class="gauge-fill" id="gauge-fill" cx="100" cy="100" r="82" />
+          </svg>
+          <div class="gauge-center">
+            <div class="gauge-number" id="gauge-number">100</div>
+            <div class="level-chip" id="level-chip">SAFE</div>
+          </div>
+        </div>
+        <p class="advice" id="advice-box">Start a demo call or paste a transcript to begin monitoring.</p>
+        <div class="breakdown" id="breakdown"></div>
+      </section>
+
+      <section class="signals-card">
+        <h2 class="panel-title">Fired Signals <span class="count-pill" id="signal-count">0</span></h2>
+        <ul class="signal-list" id="signal-list">
+          <li class="signal-empty">No detections yet. Halo is listening…</li>
+        </ul>
+      </section>
+    </aside>
+
+    <!-- CENTER: tabs -->
+    <main class="panel center-panel">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="live" role="tab">Live Call Demo</button>
+        <button class="tab" data-tab="paste" role="tab">Paste Transcript</button>
+        <button class="tab" data-tab="audio" role="tab">Analyze Voice Note</button>
+      </nav>
+
+      <section class="tab-pane active" id="pane-live">
+        <div class="demo-controls">
+          <button class="btn btn-danger-outline" id="btn-scam-demo">&#9654; Run scam demo call</button>
+          <button class="btn btn-safe-outline" id="btn-safe-demo">&#9654; Run safe demo call</button>
+          <button class="btn btn-ghost" id="btn-stop-demo" disabled>&#9632; Stop</button>
+          <span class="demo-status" id="demo-status"></span>
+        </div>
+        <div class="transcript" id="transcript">
+          <div class="transcript-hint">
+            Press <strong>Run scam demo call</strong> to watch a scripted grandparent-scam
+            transcript play through the live pipeline — the trust score collapses and the
+            alarm fires. Run the safe call to see Halo stay quiet on a normal chat.
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-pane" id="pane-paste">
+        <p class="pane-help">
+          Paste a call transcript, one line per utterance. Prefix lines with
+          <code>caller:</code> or <code>me:</code>/<code>user:</code> — unprefixed lines count as the caller.
+        </p>
+        <textarea id="paste-input" rows="9" spellcheck="false"
+placeholder="caller: This is your bank's security department.
+caller: We detected fraud — we need the OTP code right now.
+me: Um, which bank is this?"></textarea>
+        <div class="demo-controls">
+          <button class="btn btn-primary" id="btn-analyze-paste">Analyze transcript</button>
+          <span class="demo-status" id="paste-status"></span>
+        </div>
+        <div class="transcript" id="paste-transcript"></div>
+      </section>
+
+      <section class="tab-pane" id="pane-audio">
+        <p class="pane-help">
+          Upload a <strong>WAV voice note</strong> to estimate how synthetic it sounds.
+          Heuristic-grade (spectral flatness, pause regularity, pitch-variance proxy, energy
+          dynamics) — production would use a trained anti-spoofing model.
+        </p>
+        <div class="demo-controls">
+          <input type="file" id="audio-file" accept=".wav,audio/wav,audio/x-wav" />
+          <button class="btn btn-primary" id="btn-analyze-audio">Analyze audio</button>
+          <span class="demo-status" id="audio-status"></span>
+        </div>
+        <div id="audio-result" class="audio-result hidden"></div>
+      </section>
+    </main>
+
+    <!-- RIGHT: education sidebar -->
+    <aside class="panel right-panel">
+      <h2 class="panel-title">Red flags Halo watches for</h2>
+      <ul class="redflag-list">
+        <li><span class="rf-icon">&#9201;</span><div><strong>Urgency pressure</strong><br/>“right now”, “immediately”, “before it's too late”</div></li>
+        <li><span class="rf-icon">&#127903;</span><div><strong>Weird payment rails</strong><br/>gift cards, wire transfers, crypto, Zelle</div></li>
+        <li><span class="rf-icon">&#127917;</span><div><strong>Impersonation</strong><br/>IRS, bank “security dept”, tech support, “your grandson”</div></li>
+        <li><span class="rf-icon">&#129323;</span><div><strong>Secrecy demands</strong><br/>“don't tell anyone”, “don't hang up”</div></li>
+        <li><span class="rf-icon">&#128273;</span><div><strong>Code &amp; credential requests</strong><br/>OTPs, PINs, passwords, SSNs — banks never ask</div></li>
+        <li><span class="rf-icon">&#9888;</span><div><strong>Threats</strong><br/>arrest, warrants, account closure</div></li>
+        <li><span class="rf-icon">&#127873;</span><div><strong>Too good to be true</strong><br/>prizes, lotteries, guaranteed returns</div></li>
+        <li><span class="rf-icon">&#129421;</span><div><strong>Synthetic voice artifacts</strong><br/>robotic pacing, flat prosody, unnatural smoothness</div></li>
+      </ul>
+      <div class="ethics-note">
+        <strong>Detection only.</strong> Halo never creates or clones voices. Scores are
+        advisory and can produce false positives — always verify through official channels.
+      </div>
+    </aside>
+  </div>
+
+  <!-- Full-screen DANGER overlay -->
+  <div class="alert-overlay hidden" id="alert-overlay" role="alertdialog" aria-live="assertive">
+    <div class="alert-box">
+      <div class="alert-icon">&#9888;</div>
+      <h2 id="alert-title">DANGER: likely scam call</h2>
+      <p id="alert-message"></p>
+      <button class="btn btn-alert-dismiss" id="btn-dismiss-alert">I understand — dismiss</button>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
